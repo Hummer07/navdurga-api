@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: navdurga-billing-api
+  datasource:
+    url: jdbc:postgresql://localhost:5432/navdurga
+    username: postgres
+    password: tech@123
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      # The schema is owned by Flyway (src/main/resources/db/migration).
+      ddl-auto: none
+  flyway:
+    enabled: true
+
+server:
+  port: 8083
+
+app:
+  cors:
+    # Comma-separated list of frontend origins allowed to call the API.
+    allowed-origins: ${CORS_ORIGINS:http://localhost:4200}
